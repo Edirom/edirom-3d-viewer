@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+title: Edirom 3D Viewer Component
+message: >-
+  If you use this software, please cite it using the
+  metadata from this file.
+type: software
+authors:
+  - given-names: Tobias
+    family-names: Bachmann
+    email: tobias.bachmann@uni-paderborn.de
+    affiliation: Universität Paderborn
+repository-code: 'https://github.com/Edirom/edirom-3d-viewer'
+abstract: >-
+  This web component renders 3D scenes using the X_ITE library (https://create3000.github.io/x_ite/). Its primary format is X3D, but it can display any format X_ITE supports, including VRML, glTF, OBJ, STL and PLY. It is intended to be used in the Edirom Online, but can also be (re-)used in other web applications. No compilation or building is necessary to use the web component.
+license: MIT

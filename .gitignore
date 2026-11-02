@@ -1,0 +1,5 @@
+# downloaded sample files stay local
+sample-data/
+
+# OS noise
+.DS_Store
