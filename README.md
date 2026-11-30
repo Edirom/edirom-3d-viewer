@@ -8,6 +8,8 @@ The component was initially developed for the [Tanz/Musik digital (TaMudi) proje
 
 It was developed with assistance from Claude Code (Anthropic) as a tool; all design decisions, testing and review by the author.
 
+**Note:** This repository only contains the bare JavaScript-based component. There is a separate [demo suite](https://github.com/Edirom/edirom-web-components) for web components developed in the Edirom Online Reloaded project, where the component can be seen and tested.
+
 ## Features
 
 - **3D Rendering**: Load and render X3D scenes (and other X_ITE-supported formats) with full interactive navigation (rotate, pan, zoom) provided by X_ITE
