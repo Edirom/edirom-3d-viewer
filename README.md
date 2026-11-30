@@ -66,11 +66,20 @@ edirom-3d-viewer { width: 100%; aspect-ratio: 16 / 9; }
 |---|---|---|
 | `src` | URL of the X3D file to render. Changing it loads the new scene. | — |
 | `x-ite-url` | URL of the X_ITE ES module. Only effective before the element is attached to the DOM. | pinned CDN version |
+| `viewpoint` | Viewpoint to bind, by DEF name, description or index. | — |
+| `triggerviewall` | Any value change fits the whole scene into view. | — |
+| `triggerresetview` | Any value change returns to the scene's first viewpoint. | — |
+| `triggerplay` | Any value change starts/resumes the scene's animations. | — |
+| `triggerpause` | Any value change pauses the scene's animations. | — |
+| `triggerresetanimation` | Any value change rewinds the animations to the start (paused). | — |
 
 The viewer has no size attributes — it fills its container (see Sizing above).
 
 ```js
-document.querySelector('edirom-3d-viewer').setAttribute('src', 'another-scene.x3d');
+const viewer = document.querySelector('edirom-3d-viewer');
+viewer.setAttribute('src', 'another-scene.x3d');
+viewer.setAttribute('viewpoint', 'Pos2');
+viewer.setAttribute('triggerplay', Date.now()); // trigger attributes fire on every change
 ```
 
 ### 5. Public Methods
@@ -79,6 +88,18 @@ document.querySelector('edirom-3d-viewer').setAttribute('src', 'another-scene.x3
 |---|---|
 | `load(src)` | Load an X3D file from a URL (same as setting the `src` attribute) |
 | `resetView()` | Return to the scene's first viewpoint |
+| `viewAll()` | Fit the whole scene into view |
+| `getViewpoints()` | List the scene's viewpoints: `[{ index, name, description, bound }]` |
+| `setViewpoint(target)` | Bind a viewpoint by DEF name, description or index |
+| `nextViewpoint()` / `previousViewpoint()` | Cycle through the scene's viewpoints |
+| `hasAnimation()` | Whether the scene contains animations (TimeSensor nodes) |
+| `isPlaying()` | Whether the animations are currently running |
+| `setLoop(bool)` / `getLoop()` | Loop playback (resets to the file's semantics per scene load) |
+| `play()` | Start or resume the animations (restarts a finished one-shot animation) |
+| `pause()` | Pause the animations |
+| `resetAnimation()` | Rewind the animations to the start and pause there |
+
+Exported X3D files often declare their TimeSensors with a `startTime` in the past, so their animations never run on their own — `play()` is what makes them visible. The component ships no control UI; host applications build their own controls on top of these methods or the trigger attributes (Edirom Online uses its window toolbar).
 
 The underlying X_ITE browser instance is available as the `browser` property for advanced use.
 
