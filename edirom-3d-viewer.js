@@ -30,7 +30,7 @@
  * @method load - Load an X3D file from a URL (same as setting the src attribute).
  * @method resetView - Return to the scene's first viewpoint.
  * @method viewAll - Fit the whole scene into view.
- * @method getViewpoints - List the scene's viewpoints ({ index, name, description }).
+ * @method getViewpoints - List the scene's viewpoints ({ index, name, description, bound }).
  * @method setViewpoint - Bind a viewpoint by name, description or index.
  * @method nextViewpoint - Bind the next viewpoint in the scene.
  * @method previousViewpoint - Bind the previous viewpoint in the scene.
@@ -233,16 +233,38 @@ class Edirom3DViewer extends HTMLElement {
                     font-family: system-ui, sans-serif;
                     color: #666;
                     text-align: center;
-                    padding: 1rem;
+                    padding: 1rem 1.4rem;
                     pointer-events: none;
+                    /* stays readable when shown over an already rendered scene */
+                    background: rgba(255, 255, 255, 0.85);
+                    border-radius: 8px;
                 }
                 .status.error {
                     color: #c00;
                 }
+                .spinner {
+                    width: 28px;
+                    height: 28px;
+                    margin: 0 auto 0.6rem;
+                    border: 3px solid #ddd;
+                    border-top-color: #888;
+                    border-radius: 50%;
+                    animation: edirom-3d-spin 0.9s linear infinite;
+                }
+                .status.error .spinner {
+                    display: none;
+                }
+                @keyframes edirom-3d-spin {
+                    to { transform: rotate(360deg); }
+                }
             </style>
             <div class="container">
-                <x3d-canvas></x3d-canvas>
-                <div class="status">Loading X3D scene …</div>
+                <!-- X_ITE's own splash is off: the status overlay below is the loading UI -->
+                <x3d-canvas splashScreen="false"></x3d-canvas>
+                <div class="status">
+                    <div class="spinner"></div>
+                    <div class="status-text">Loading X3D scene …</div>
+                </div>
             </div>
         `;
     }
@@ -329,7 +351,7 @@ class Edirom3DViewer extends HTMLElement {
             status.style.display = 'none';
         } else {
             status.style.display = 'block';
-            status.textContent = message;
+            status.querySelector('.status-text').textContent = message;
             status.classList.toggle('error', isError);
         }
     }
